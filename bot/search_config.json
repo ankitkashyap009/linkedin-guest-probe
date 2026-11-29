@@ -1,0 +1,47 @@
+{
+  "profile": "Senior Product Manager, 8+ yrs (AI agents, B2B/enterprise, consumer). IIM MBA, engineering degree. Bengaluru; open to remote India.",
+  "min_salary_lpa": 50,
+  "locations": [
+    {
+      "location": "Bengaluru, Karnataka, India",
+      "remote": false
+    },
+    {
+      "location": "India",
+      "remote": true
+    }
+  ],
+  "titles": [
+    "Senior Product Manager",
+    "Lead Product Manager",
+    "Principal Product Manager",
+    "Group Product Manager",
+    "Head of Product",
+    "AI Product Manager",
+    "Director Product Management",
+    "Program Manager CEO Office",
+    "Founder's Office",
+    "Chief of Staff",
+    "Strategy and Business Operations",
+    "Business Development Director",
+    "Head of Business Development",
+    "Product Strategy Lead"
+  ],
+  "exclude_title_words": [
+    "associate",
+    "junior",
+    "intern",
+    "apm",
+    "trainee",
+    "executive",
+    "analyst",
+    "coordinator",
+    "assistant"
+  ],
+  "exclude_companies": [
+    "Omaza"
+  ],
+  "per_search": 10,
+  "max_jd_fetch_per_run": 25,
+  "pause_seconds": 12
+}
