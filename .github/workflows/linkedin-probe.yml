@@ -1,0 +1,29 @@
+name: LinkedIn guest endpoint probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      keywords:
+        description: "Job keywords"
+        default: "product manager"
+      location:
+        description: "Location"
+        default: "Bengaluru, Karnataka, India"
+  # Uncomment after a manual run passes, to check it keeps working over a day:
+  # schedule:
+  #   - cron: "17 */6 * * *"   # every 6 hours (UTC)
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run probe
+        env:
+          PROBE_KEYWORDS: ${{ inputs.keywords || 'product manager' }}
+          PROBE_LOCATION: ${{ inputs.location || 'Bengaluru, Karnataka, India' }}
+        run: python probe.py
