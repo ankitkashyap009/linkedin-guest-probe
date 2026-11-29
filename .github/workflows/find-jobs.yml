@@ -1,0 +1,25 @@
+name: find-jobs
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 1,7,13 * * *"   # 06:53, 12:53, 18:53 IST
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Search, score, send to bot
+        env:
+          WORKER_URL: ${{ secrets.WORKER_URL }}
+          INGEST_SECRET: ${{ secrets.INGEST_SECRET }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CV001: ${{ secrets.CV001 }}
+          CV002: ${{ secrets.CV002 }}
+          CV003: ${{ secrets.CV003 }}
+        run: python bot/rank.py
