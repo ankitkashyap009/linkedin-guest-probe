@@ -12,7 +12,7 @@ export default {
 
     // Meta webhook verification
     if (req.method === "GET" && url.pathname === "/webhook") {
-      const ok = url.searchParams.get("hub.mode") === "subscribe" &&
+      const ok = !!env.VERIFY_TOKEN && url.searchParams.get("hub.mode") === "subscribe" &&
                  url.searchParams.get("hub.verify_token") === env.VERIFY_TOKEN;
       return new Response(ok ? url.searchParams.get("hub.challenge") : "forbidden", { status: ok ? 200 : 403 });
     }
@@ -26,7 +26,7 @@ export default {
     }
 
     // GitHub Actions -> bot
-    const authed = req.headers.get("X-Ingest-Secret") === env.INGEST_SECRET;
+    const authed = !!env.INGEST_SECRET && req.headers.get("X-Ingest-Secret") === env.INGEST_SECRET;
     if (url.pathname === "/seen" && authed) {
       const jobs = await load(env);
       return json({ ids: jobs.map(j => j.job_id) });
