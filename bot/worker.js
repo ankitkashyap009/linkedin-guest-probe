@@ -10,6 +10,15 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
 
+    if (url.pathname === "/privacy") {
+      return new Response(`<!doctype html><meta name=viewport content="width=device-width"><title>Job Bot - Privacy Policy</title>
+<h1>Job Bot - Privacy Policy</h1>
+<p>Job Bot is a personal job-search assistant operated by Ankit Kashyap for his own use. It replies only to WhatsApp messages from its owner's registered number.</p>
+<p><b>Data processed:</b> the text of messages sent to the bot and the sender's WhatsApp number, used only to reply. Public job listings are stored for up to 21 days.</p>
+<p><b>Sharing:</b> no data is sold or shared with third parties. Messages are sent and received through Meta's WhatsApp Cloud API.</p>
+<p><b>Deletion:</b> email kashyapankit182@gmail.com to have any stored data deleted.</p>`, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+    }
+
     // Meta webhook verification
     if (req.method === "GET" && url.pathname === "/webhook") {
       const ok = !!env.VERIFY_TOKEN && url.searchParams.get("hub.mode") === "subscribe" &&
