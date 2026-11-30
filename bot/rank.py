@@ -27,7 +27,7 @@ CVS = {k: os.environ[k] for k in ("CV001", "CV002", "CV003") if os.environ.get(k
 def http_json(url, payload=None, headers=None, method=None):
     data = json.dumps(payload).encode() if payload is not None else None
     req = urllib.request.Request(url, data=data, method=method or ("POST" if data else "GET"),
-                                 headers={"Content-Type": "application/json", **(headers or {})})
+                                 headers={"Content-Type": "application/json", "User-Agent": "job-bot/1.0 (+github actions)", **(headers or {})})
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.loads(r.read().decode() or "{}")
 
