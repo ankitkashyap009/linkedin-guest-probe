@@ -22,4 +22,4 @@ jobs:
           CV001: ${{ secrets.CV001 }}
           CV002: ${{ secrets.CV002 }}
           CV003: ${{ secrets.CV003 }}
-        run: python bot/rank.py
+        run: python -u bot/rank.py
