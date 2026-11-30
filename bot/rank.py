@@ -36,7 +36,7 @@ def search(title, location, remote):
     p = {"keywords": title, "location": location, "f_TPR": "r604800", "f_E": "4,5"}
     if remote:
         p["f_WT"] = "2"
-    body, err = get(f"{SEARCH}?{urllib.parse.urlencode(p)}", wait=30)
+    body, err = get(f"{SEARCH}?{urllib.parse.urlencode(p)}", retries=1, wait=20)
     if err:
         print(f"search failed ({err}): {title} / {location}")
         return []
@@ -86,12 +86,20 @@ def score(job):
     return {"fit": None, "best_cv": "", "salary_ok": "unknown", "why": "scoring failed", "gaps": []}
 
 
+START = time.time()
+SEARCH_BUDGET = 15 * 60   # stop searching after 15 min
+TOTAL_BUDGET = 35 * 60    # stop JD fetching after 35 min, then always ingest
+
+
 def main():
     seen = set(http_json(f"{WORKER}/seen", headers={"X-Ingest-Secret": SECRET}).get("ids", []))
     bad_words = [w.lower() for w in CFG["exclude_title_words"]]
     bad_cos = {c.lower() for c in CFG["exclude_companies"]}
     found, ids = [], set()
     for t in CFG["titles"]:
+        if time.time() - START > SEARCH_BUDGET:
+            print("search budget reached; moving on to scoring")
+            break
         for loc in CFG["locations"]:
             for j in search(t, loc["location"], loc["remote"]):
                 tl = j["title"].lower()
@@ -103,8 +111,12 @@ def main():
             time.sleep(random.uniform(CFG["pause_seconds"], CFG["pause_seconds"] + 5))
     print(f"{len(found)} new candidate jobs; fetching up to {CFG['max_jd_fetch_per_run']} JDs")
     scored = []
-    for j in found[:CFG["max_jd_fetch_per_run"]]:
+    for n, j in enumerate(found[:CFG["max_jd_fetch_per_run"]], 1):
+        if time.time() - START > TOTAL_BUDGET:
+            print("time budget reached; sending what is scored")
+            break
         fetch_jd(j)
+        print(f"jd {n}: {'ok' if j.get('jd_text') else j.get('jd_error', 'no jd')}")
         if j.get("jd_text"):
             j.update(score(j))
             if j.get("salary_ok") != "unlikely":
