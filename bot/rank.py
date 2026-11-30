@@ -20,7 +20,7 @@ if not os.environ.get("WORKER_URL") or not os.environ.get("INGEST_SECRET"):
 WORKER = os.environ["WORKER_URL"].rstrip("/")
 SECRET = os.environ["INGEST_SECRET"]
 GROQ = os.environ.get("GROQ_API_KEY")
-MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
+MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 CVS = {k: os.environ[k] for k in ("CV001", "CV002", "CV003") if os.environ.get(k)}
 
 
